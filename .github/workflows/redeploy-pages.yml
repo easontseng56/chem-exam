@@ -1,0 +1,17 @@
+name: 每日重新部署 Pages
+# 防止「main 已合併但 Pages 沒部署」：每天自動要求 GitHub Pages 重建一次，也可手動執行。
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 每天 UTC 00:00（台灣 08:00）
+  workflow_dispatch:
+permissions:
+  pages: write
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 觸發 Pages 重建
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
