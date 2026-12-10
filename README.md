@@ -1,4 +1,4 @@
-# 新竹高中化學段考題庫
+# 高中化學段考考古題題庫
 
 各校化學段考題目卷目錄，網址：https://easontseng56.github.io/chem-exam/
 
